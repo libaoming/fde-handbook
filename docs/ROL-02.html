@@ -7,6 +7,7 @@
 <a class="home" href="index.html">《FDE 手册》</a><span class="crumb">第 1 部 · 这份工作</span>
 </header>
 <main><h1 id="rol-02-相邻角色边界一件事归谁">ROL-02 · 相邻角色边界：一件事归谁</h1>
+<p>OpenAI、Meta、Replit 都公开自述过自家内部 agent 的工作条件： Meta 说项目用了约六个月让飞轮转起来，Replit 说自己的纠错流程是故意放慢的（引证见节末三家自述框）。这些条件在客户现场没有一项默认成立—— 你被谁的辖区环绕、卡在谁手里，得自己查清楚。</p>
 <p><strong>目的</strong>　把你周围每个角色「默认拥有什么、你依赖他们什么」写成登记表，让一件事卡住时你能在一分钟内回答：<strong>这归谁，找谁，等多久。</strong>交付现场最隐蔽的一类停摆不是技术故障，是「双方都以为对方在办」——它不产生任何告警。</p>
 <p><strong>前置条件</strong></p>
 <ul>
@@ -140,7 +141,7 @@
 <td>改不动，属客户 IT 与数据团队辖区</td>
 </tr>
 <tr>
-<td>纠错走 review 流程、接受「故意慢」（「有 review 带宽」系据此的推断）</td>
+<td>纠错走 review 流程、接受「故意慢」</td>
 <td>Replit：“It’s slower on purpose: what becomes canonical is deliberate and inspectable”</td>
 <td>客户团队通常最忙、且不愿为你的产出背书</td>
 </tr>
@@ -156,6 +157,7 @@
 </tr>
 </tbody>
 </table>
+<p>注：第二行的「有 review 带宽」，系据此行依据栏的 Replit 原句推断。</p>
 <p><strong>用法</strong>：客户拿内部平台团队的做法（或厂商博客）来要求你照搬时，用这张表逐项对照——差的不是技术选型，是这四项前置条件。</p>
 <h3 id="rol-02.3-归属判定三问">ROL-02.3　归属判定三问</h3>
 <p>任何一件交付物或阻塞项，归属用三问判定：</p>
@@ -172,16 +174,62 @@
 <li><strong>非工程域事项照登不误</strong>：域名备案、账号审批、合同盖章、合规评估—— 它们不产生任何技术信号，却能让整条链路停摆（<a class="xref" href="VER-03.html">VER-03</a> 的教训）；</li>
 <li>owner 之外记两个字段：预计完成时间、卡住时的升级路径（找谁拍板）。</li>
 </ul>
+<h3 id="rol-02.5-fde头衔下的三种活先查清你被分到哪一格">ROL-02.5　「FDE」头衔下的三种活：先查清你被分到哪一格</h3>
+<p>前四条管的是你和外部角色的边界。还有一条边界在你自己的团队里：公开样本显示，「FDE」这个头衔底下至少装着三种活。团队小的时候一个人全包，团队变大才拆开（引证见节末两家样本框）。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>活</th>
+<th>Serval（2026，部署团队约 40 人）</th>
+<th>Palantir（前员工回忆，多指 2020 年前）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>持有客户关系、判断需求该不该做</td>
+<td>deployment strategist（多从 PM 转来）</td>
+<td>偏沟通的一类 FDE：技术面考问题拆解，更看重与高管沟通的能力</td>
+</tr>
+<tr>
+<td>写产品代码、把定制能力并回产品</td>
+<td>deployed SWE（产品工程师）</td>
+<td>要过软件工程面试的一类 FDE</td>
+</tr>
+<tr>
+<td>上线后的支持与稳态运行</td>
+<td>deployed success engineer</td>
+<td>访谈未涉及</td>
+</tr>
+<tr>
+<td>合同与价格</td>
+<td>销售组织；FDE 一谈到价格就退出</td>
+<td>访谈未涉及</td>
+</tr>
+</tbody>
+</table>
+<p>两家都没有「坐在办公室里的传统 PM」这一格：Serval 至今没招过 PM，由 strategist 承担；据 Nabeel Qureshi 的回忆，Palantir 的 PM 只从当过 FDE 的人里提拔。</p>
+<p><strong>用法</strong>：</p>
+<ol type="1">
+<li>进场第一周，把本次交付对照这张表逐行问：每一格有没有人、是谁。</li>
+<li>如果几格都是你一个人，在 ROL-02.4 的登记表里<strong>分格登记</strong>，每格写上你的名字。不要让「我是 FDE」这一个头衔，盖住你同时背着三份活的事实—— 卡住时，你要能说清卡的是哪一格。</li>
+<li><strong>合同与价格这一格不登记给自己</strong>，登记给销售或交付经理。 Serval 样本给的理由：FDE 要扛「这个功能做不了，换个做法」这类难谈的话，这份信任经不起再叠一层讨价还价。</li>
+</ol>
 <hr />
 <h2 id="常见误判">常见误判</h2>
 <p><strong>「售前展示过，所以在范围内」</strong>售前的度量是成交，演示环境是为成交搭的。范围以 ENG 阶段双方写下的成功标准为准，不以任何演示或口头承诺为准。承诺清单（ROL-02.1 第二行）的用途正是在 ENG 关口把「展示过的」与「承诺交付的」显式切开。</p>
 <p><strong>「客户 IT 会像我的平台团队一样响应」</strong>不会，而且<strong>这不是他们的失职</strong>。你的验收不在他们的目标里，你的工期不在他们的审批流里。正确动作是把依赖客户 IT 的每一项都提前登记（ROL-02.4）并把审批时长问到手——他们的两周流程，从你知道的那天起才开始算。</p>
 <p><strong>「厂商内部实践可以照搬到现场」</strong>三家自述共同的前提是<strong>自建自用</strong>：不需要说服任何人、权限自己给自己、资产归属没有争议、没有合同期限。这四件事恰恰是现场交付的主要工作量。照搬其技术结论前，先过 ROL-02.2 的四项对照。</p>
+<p><strong>「FDE 就是会写代码的售前」</strong>两份样本都把「真能自己写产品」当成分界线：Nabeel Qureshi 把它列为学 FDE 模式最该做对的第一件事；Jack Gaul 指出，不少公司把解决方案工程师、实施顾问改名叫 FDE。头衔说明不了什么。按 ROL-02.5 的表，看你实际被分到哪一格。</p>
 <p><strong>「没人反对 = 有人负责」</strong>会议上无人反对，只说明无人认领。归属只认 ROL-02.3 三问的答案，且 owner 必须当场复述确认——沉默不是认领。</p>
 <hr />
 <h2 id="判定标准">判定标准</h2>
-<div class="checklist"><ul><li><span class="box">☐</span>五类接口角色的「你依赖他们什么」均已实填（不是模板原文）</li><li><span class="box">☐</span>每项交付物与阻塞项有唯一 owner（一个名字，不是一个部门）</li><li><span class="box">☐</span>三问答案不一致的高危项已单独标出并显式分配</li><li><span class="box">☐</span>非工程域阻塞项（备案/审批/合同/合规）已登记，且各有预计时长与升级路径</li><li><span class="box">☐</span>登记表放在双方都能看到的位置，而不是你的本地笔记</li></ul></div>
-<p>任何一条不满足，视作「存在无主事项」——按本节开头那句话的定价来理解它的风险。</p>
+<div class="checklist"><ul><li><span class="box">☐</span>五类接口角色的「你依赖他们什么」均已实填（不是模板原文）</li><li><span class="box">☐</span>每项交付物与阻塞项有唯一 owner（一个名字，不是一个部门）</li><li><span class="box">☐</span>三问答案不一致的高危项已单独标出并显式分配</li><li><span class="box">☐</span>非工程域阻塞项（备案/审批/合同/合规）已登记，且各有预计时长与升级路径</li><li><span class="box">☐</span>登记表放在双方都能看到的位置，而不是你的本地笔记</li><li><span class="box">☐</span>ROL-02.5 的三种活每格都有名字；合同与价格一格登记给销售或交付经理，不是你</li></ul></div>
+<p>任何一条不满足，视作「存在无主事项」——无主事项造成的停摆不产生任何告警，是交付现场最隐蔽的一类。</p>
 <hr />
 <h2 id="案例证据">案例证据</h2>
 <blockquote>
@@ -192,8 +240,14 @@
 </blockquote>
 <blockquote>
 <h3 id="引证-第三方声明openai-meta-replit-内部-agent-自述">引证 · 第三方声明｜OpenAI / Meta / Replit 内部 agent 自述</h3>
-<p>ROL-02.2 出处（Meta / Replit 引句 2026-08-06 逐句核实实存；OpenAI 篇同日重抓，全文落盘 <code>cases/raw-openai-data-agent-20260806.md</code>）： - OpenAI, “Inside OpenAI’s in-house data agent”： https://openai.com/index/inside-our-in-house-data-agent/ （其自述原文： “a custom internal-only tool (not an external offering), built specifically around OpenAI’s data, permissions, and workflows”——「自建自用」前提的直接出处） - Replit, “AI adoption starts with truth”：https://replit.com/blog/ai-adoption - Analytics at Meta, “Inside Meta’s Home Grown AI Analytics Agent”： https://medium.com/<span class="citation" data-cites="AnalyticsAtMeta/inside-metas-home-grown-ai-analytics-agent-4ea6779acfb3">@AnalyticsAtMeta/inside-metas-home-grown-ai-analytics-agent-4ea6779acfb3</span></p>
+<p>ROL-02.2 出处： - OpenAI, “Inside OpenAI’s in-house data agent”： https://openai.com/index/inside-our-in-house-data-agent/ （其自述原文： “a custom internal-only tool (not an external offering), built specifically around OpenAI’s data, permissions, and workflows”——「自建自用」前提的直接出处） - Replit, “AI adoption starts with truth”：https://replit.com/blog/ai-adoption - Analytics at Meta, “Inside Meta’s Home Grown AI Analytics Agent”： https://medium.com/<span class="citation" data-cites="AnalyticsAtMeta/inside-metas-home-grown-ai-analytics-agent-4ea6779acfb3">@AnalyticsAtMeta/inside-metas-home-grown-ai-analytics-agent-4ea6779acfb3</span></p>
 <p><strong>不可外推边界</strong>：三家均为 in-house 自建自用、厂商自报、无第三方审计；对照表右列（「你在现场」一列）是本手册的判断，<strong>不是</strong>原文声明——两列证据等级不同。</p>
+</blockquote>
+<blockquote>
+<h3 id="引证-第三方声明serval-与-palantir-的-fde-分工两期播客访谈">引证 · 第三方声明｜Serval 与 Palantir 的 FDE 分工（两期播客访谈）</h3>
+<p>ROL-02.5 与常见误判「FDE 就是会写代码的售前」出处： - Jack Gaul（Serval 创始 deployed SWE），Lenny’s Podcast，2026-12-06： https://www.lennysnewsletter.com/p/inside-techs-fastest-growing-role 视频 https://youtu.be/Xa6rrKzNTIg 。部署团队三格分工约 20:54–21:56；部署团队挂在 CTO 下、销售工程师挂在销售组织下约 20:54；从没招过 PM 约 02:06；谈到合同与价格就退出约 01:07:37；有公司把解决方案工程师、实施顾问改名叫 FDE 约 00:00–01:02。 - Nabeel S. Qureshi（前 Palantir FDE，约 8 年），Lenny’s Podcast，2025-05-11： https://www.lennysnewsletter.com/p/inside-palantir-nabeel-qureshi 视频 https://youtu.be/xQkSenlJvwA 。FDE 的两类与各自的面试约 19:43–20:43；学 FDE 模式要做对的事（第一条是「真能写产品的工程师」）约 47:35–48:39； PM 只从 FDE 里提拔约 01:05:20–01:06:22。</p>
+<p>时间戳取自 YouTube 字幕，精确到分钟。</p>
+<p><strong>不可外推边界</strong>： - Serval 是一家约 200 人的 AI 原生 ITSM 公司，Jack 自述这套分工「还在迭代」，且他在节目中把三格分工类比为 Palantir 的做法——那是他的类比，不是 Palantir 的口径。 - Nabeel 2023 年离职，明说只代表个人观点；他说的 FDE 两类分法，与 <a class="xref" href="ROL-01.html">ROL-01</a> 引用的 Palantir 官方博客「Dev versus Delta」<strong>不是同一套口径，不可混引</strong>。 - 两期都是一个人的口述，无第三方数据。表中「访谈未涉及」的格子，不代表该公司没有这一格。</p>
 </blockquote>
 <hr />
 <h2 id="相关小节">相关小节</h2>
